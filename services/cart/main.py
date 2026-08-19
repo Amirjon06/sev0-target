@@ -111,7 +111,7 @@ def compute_total(
     """
     subtotal = sum(item["price_cents"] * item["quantity"] for item in items)
 
-    discount_percent = PROMOTIONS.get(promo_code) if promo_code else 0
+    discount_percent = PROMOTIONS.get(promo_code, 0) if promo_code else 0
     discount = subtotal * discount_percent // 100
 
     shipping = shipping_cents(subtotal - discount, shipping_speed)
